@@ -4,6 +4,7 @@ from pathlib import Path
 from Src.Core.abstract_observabile import abstract_observabile
 from Src.Core.event_type import event_type
 from Src.Core.exception import arguments_exception
+from Src.Dtos.event_dto import event_dto
 from Src.Logics.observer import observer
 from Src.Models.log_entry_model import log_entry_model
 
@@ -79,11 +80,11 @@ class log_manager(abstract_observabile):
         """Возвращает список записей лога в памяти."""
         return list(self.__entries)
 
-    def handler(self, event_type_value: str, params: object = None) -> None:
+    def handler(self, event_type_value: str, params: event_dto = None) -> None:
         """Обрабатывает полученное событие, записывая его в лог.
 
         :param event_type_value: Тип события.
-        :param params: Дополнительные параметры события.
+        :param params: Дополнительные параметры события (event_dto).
         """
         subsystem, level, message = self.__classify_event(event_type_value, params)
         self.log(subsystem, level, message)
@@ -134,11 +135,11 @@ class log_manager(abstract_observabile):
         """
         return self.log(subsystem, self.LEVEL_DEBUG, message)
 
-    def __classify_event(self, event_type_value: str, params: object) -> tuple[str, str, str]:
+    def __classify_event(self, event_type_value: str, params: event_dto | None) -> tuple[str, str, str]:
         """Определяет подсистему, уровень и сообщение по типу события.
 
         :param event_type_value: Тип события.
-        :param params: Параметры события.
+        :param params: Параметры события (event_dto).
         :return: Кортеж (subsystem, level, message).
         """
         message = self.__format_params(params)
@@ -163,22 +164,26 @@ class log_manager(abstract_observabile):
             return self.SUBSYSTEM_SETTINGS, self.LEVEL_INFO, message
 
         if event_type_value == event_type.error():
-            subsystem = params.get("subsystem") if isinstance(params, dict) else self.SUBSYSTEM_CRUD
+            subsystem = (
+                params.subsystem
+                if isinstance(params, event_dto) and params.subsystem != ""
+                else self.SUBSYSTEM_CRUD
+            )
             return subsystem, self.LEVEL_ERROR, message
 
         return self.SUBSYSTEM_CRUD, self.LEVEL_DEBUG, message
 
     @staticmethod
-    def __format_params(params: object) -> str:
+    def __format_params(params: event_dto | None) -> str:
         """Преобразует параметры события в строку.
 
-        :param params: Параметры события.
+        :param params: Параметры события (event_dto).
         :return: Строковое представление параметров.
         """
         if params is None:
             return ""
-        if isinstance(params, dict):
-            return "; ".join(f"{key}: {value}" for key, value in params.items())
+        if isinstance(params, event_dto):
+            return params.format_message()
         return str(params)
 
     def __write(self, entry: log_entry_model) -> None:

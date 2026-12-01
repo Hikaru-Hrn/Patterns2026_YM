@@ -5,8 +5,8 @@ from Src.Core.abstract_covertor import abstract_covertor
 from Src.Core.abstract_manager import abstract_manager
 from Src.Core.event_type import event_type
 from Src.Core.exception import operation_exception
+from Src.Dtos.event_dto import settings_event_dto
 from Src.Logics.deserialize_factory import deserialize_factory
-from Src.Logics.log_manager import log_manager
 from Src.Logics.observer import observer
 from Src.Models.settings_model import settings_model
 
@@ -58,13 +58,16 @@ class settings_manager(abstract_manager):
         try:
             with open(inner_file_name, "r", encoding="utf-8") as file:
                 self._data = json.load(file)
-            observer.create(event_type.settings_load(), {"file_name": inner_file_name})
+            observer.create(
+                event_type.settings_load(),
+                settings_event_dto.create(file_name=inner_file_name),
+            )
             self._is_loaded = self.convert()
         except Exception as e:
             self._is_loaded = False
             observer.create(
                 event_type.error(),
-                {"subsystem": log_manager.SUBSYSTEM_SETTINGS, "operation": "load", "file_name": inner_file_name, "error": str(e)},
+                settings_event_dto.create(operation="load", file_name=inner_file_name, error=str(e)),
             )
             raise operation_exception(f"Ошибка при чтении файла {inner_file_name}: {e}")
 
@@ -109,7 +112,10 @@ class settings_manager(abstract_manager):
         self._settings = value
         observer.create(
             event_type.settings_change(),
-            {"operation": "settings_setter", "response_format": value.response_format.name if value.response_format else None},
+            settings_event_dto.create(
+                operation="settings_setter",
+                value=value.response_format.name if value.response_format else None,
+            ),
         )
 
     @property

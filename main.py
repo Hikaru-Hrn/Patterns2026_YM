@@ -6,6 +6,7 @@ from fastapi import Body, FastAPI, HTTPException, Query, status
 
 from Src.Core.event_type import event_type
 from Src.Core.exception import base_exception
+from Src.Dtos.event_dto import web_event_dto
 from Src.Dtos.filter_dto import filter_dto
 from Src.Dtos.report_type_enum import report_type_enum
 from Src.Logics.convert_factory import convert_factory
@@ -48,7 +49,7 @@ async def log_requests(request, call_next):
     url = str(request.url)
     observer.create(
         event_type.web_method_call(),
-        {"method": method, "url": url},
+        web_event_dto.create(method=method, url=url),
     )
     response = await call_next(request)
     return response

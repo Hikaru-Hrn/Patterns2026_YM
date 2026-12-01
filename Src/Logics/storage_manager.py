@@ -4,6 +4,7 @@ from typing import get_args
 from Src.Core.abstract_manager import abstract_manager
 from Src.Core.event_type import event_type
 from Src.Core.validator import validator
+from Src.Dtos.event_dto import storage_event_dto
 from Src.Logics.filter_index import filter_index
 from Src.Logics.observer import observer
 from Src.Logics.settings_manager import settings_manager
@@ -136,12 +137,12 @@ class storage_manager(abstract_manager):
             event = event_type.storage_income() if item.value > 0 else event_type.storage_expense()
             observer.create(
                 event,
-                {
-                    "operation": "add_transaction",
-                    "warehouse": item.warehouse.name if item.warehouse else "",
-                    "nomenclature": item.nomenclature.name if item.nomenclature else "",
-                    "value": item.value,
-                },
+                storage_event_dto.create(
+                    operation="add_transaction",
+                    warehouse=item.warehouse.name if item.warehouse else "",
+                    nomenclature=item.nomenclature.name if item.nomenclature else "",
+                    value=item.value,
+                ),
             )
             return True
         return False

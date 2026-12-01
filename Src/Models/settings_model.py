@@ -1,5 +1,6 @@
 from Src.Core.abstract_model import abstract_model
 from Src.Core.event_type import event_type
+from Src.Dtos.event_dto import settings_event_dto
 from Src.Models.organization_model import organization_model
 from Src.Core.validator import validator
 from Src.Dtos.report_type_enum import report_type_enum
@@ -37,7 +38,10 @@ class settings_model(abstract_model):
         self.__organization = value
         observer.create(
             event_type.settings_change(),
-            {"operation": "set_organization", "value": value.name if hasattr(value, "name") else None},
+            settings_event_dto.create(
+                operation="set_organization",
+                value=value.name if hasattr(value, "name") else None,
+            ),
         )
 
     @property
@@ -57,7 +61,7 @@ class settings_model(abstract_model):
         self.__boss_name = value
         observer.create(
             event_type.settings_change(),
-            {"operation": "set_boss_name", "value": value},
+            settings_event_dto.create(operation="set_boss_name", value=value),
         )
 
     @property
@@ -77,7 +81,7 @@ class settings_model(abstract_model):
         self.__account_name = value
         observer.create(
             event_type.settings_change(),
-            {"operation": "set_account_name", "value": value},
+            settings_event_dto.create(operation="set_account_name", value=value),
         )
 
     @property
@@ -96,7 +100,7 @@ class settings_model(abstract_model):
         self.__first_launch_flag = new_flag
         observer.create(
             event_type.settings_change(),
-            {"operation": "set_first_launch_flag", "value": new_flag},
+            settings_event_dto.create(operation="set_first_launch_flag", value=new_flag),
         )
 
     @property
@@ -117,5 +121,5 @@ class settings_model(abstract_model):
         self.__response_format = value
         observer.create(
             event_type.settings_change(),
-            {"operation": "set_response_format", "value": value.name},
+            settings_event_dto.create(operation="set_response_format", value=value.name),
         )

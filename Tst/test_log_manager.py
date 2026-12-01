@@ -4,6 +4,12 @@ import tempfile
 import pytest
 
 from Src.Core.event_type import event_type
+from Src.Dtos.event_dto import (
+    crud_event_dto,
+    settings_event_dto,
+    storage_event_dto,
+    web_event_dto,
+)
 from Src.Logics.log_manager import log_manager
 from Src.Logics.observer import observer
 from Src.Models.log_entry_model import log_entry_model
@@ -35,7 +41,10 @@ def test_valid_result_log_manager_writes_event():
     try:
         manager = log_manager()
         manager.set_log_path(log_path)
-        observer.create(event_type.crud_create(), {"entity_type": "group", "name": "Напитки"})
+        observer.create(
+            event_type.crud_create(),
+            crud_event_dto.create(entity_type="group", name="Напитки"),
+        )
 
         with open(log_path, "r", encoding="utf-8") as file:
             content = file.read()
@@ -106,8 +115,8 @@ def test_valid_result_log_manager_appends_to_file():
     try:
         manager = log_manager()
         manager.set_log_path(log_path)
-        observer.create(event_type.crud_create(), {"entity_type": "group"})
-        observer.create(event_type.crud_delete(), {"entity_type": "range"})
+        observer.create(event_type.crud_create(), crud_event_dto.create(entity_type="group"))
+        observer.create(event_type.crud_delete(), crud_event_dto.create(entity_type="range"))
 
         with open(log_path, "r", encoding="utf-8") as file:
             lines = file.readlines()
@@ -131,7 +140,7 @@ def test_valid_result_log_manager_stores_entries():
     manager = log_manager()
     manager.clear_log()
 
-    observer.create(event_type.web_method_call(), {"method": "GET", "url": "/api/test"})
+    observer.create(event_type.web_method_call(), web_event_dto.create(method="GET", url="/api/test"))
 
     entries = manager.entries
     assert len(entries) == 1
@@ -150,12 +159,12 @@ def test_valid_result_log_manager_levels():
     manager = log_manager()
     manager.clear_log()
 
-    observer.create(event_type.crud_create(), {})
-    observer.create(event_type.crud_read(), {})
-    observer.create(event_type.storage_income(), {})
-    observer.create(event_type.web_method_call(), {})
-    observer.create(event_type.settings_change(), {})
-    observer.create(event_type.error(), {"subsystem": log_manager.SUBSYSTEM_CRUD})
+    observer.create(event_type.crud_create(), crud_event_dto.create())
+    observer.create(event_type.crud_read(), crud_event_dto.create())
+    observer.create(event_type.storage_income(), storage_event_dto.create())
+    observer.create(event_type.web_method_call(), web_event_dto.create())
+    observer.create(event_type.settings_change(), settings_event_dto.create())
+    observer.create(event_type.error(), crud_event_dto.create(reason="duplicate"))
 
     entries = manager.entries
     assert entries[0].level == log_manager.LEVEL_INFO
