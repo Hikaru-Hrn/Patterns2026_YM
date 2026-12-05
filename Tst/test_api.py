@@ -8,6 +8,7 @@ from Src.Core.event_type import event_type
 from Src.Logics.entity_service import entity_service
 from Src.Logics.log_manager import log_manager
 from Src.Logics.observer import observer
+from Src.Logics.recipe_cleanup_observer import recipe_cleanup_observer
 from Src.Logics.settings_manager import settings_manager
 from Src.Logics.storage_manager import storage_manager
 from Src.Dtos.report_type_enum import report_type_enum
@@ -32,6 +33,7 @@ def setup_api_storage():
     manager.set_log_path("logs/app.log")
     observer.clear()
     observer.add(manager)
+    recipe_cleanup_observer()
     manager.clear_log()
 
     _ensure_storage_loaded()
@@ -363,6 +365,56 @@ def test_invalid_result_api_delete_referenced_entities_blocked(client):
     assert client.delete(f"/api/entities/range/{gram.unique_code}").status_code == 400
     assert client.delete(f"/api/entities/nomenclature/{flour.unique_code}").status_code == 400
     assert client.delete(f"/api/entities/receipt/{dough.unique_code}").status_code == 400
+
+
+def test_valid_result_api_delete_nomenclature_cleans_recipes_and_logs(client):
+    """
+    Проверяет очистку составов рецептов наблюдателем при удалении номенклатуры.
+
+    1. Получить рецепты и убедиться, что 'Сливочное масло' есть в составе теста.
+    2. Удалить номенклатуру через DELETE /api/entities/nomenclature/{code}.
+    3. Повторно получить рецепты и проверить отсутствие удалённой номенклатуры.
+    4. Проверить пересчет весов и запись операции очистки в логе.
+
+    <expected>HTTP 200, номенклатура удалена из справочника и рецепта, операция записана в лог.</expected>
+    """
+    service = entity_service()
+    butter = service.find_entity("nomenclature", "Сливочное масло")
+    dough = service.find_entity("receipt", "Песочное тесто")
+    cookies = service.find_entity("receipt", "Песочное печенье в упаковке")
+    manager = log_manager()
+    manager.clear_log()
+
+    before_response = client.get("/api/entities/receipt")
+    assert before_response.status_code == 200
+    before_dough = next(item for item in before_response.json() if item["name"] == dough.name)
+    assert any(
+        row["nomenclature"]["unique_code"] == butter.unique_code
+        for row in before_dough["rows"]
+    )
+
+    response = client.delete(f"/api/entities/nomenclature/{butter.unique_code}")
+    assert response.status_code == 200
+    assert all(item.unique_code != butter.unique_code for item in storage_manager().nomenclatures)
+    assert len(dough.rows) == 3
+    assert dough.gross_weight == 410.0
+    assert dough.net_weight == 400.0
+    assert cookies.gross_weight == 450.0
+    assert cookies.net_weight == 440.0
+
+    after_response = client.get("/api/entities/receipt")
+    assert after_response.status_code == 200
+    after_dough = next(item for item in after_response.json() if item["name"] == dough.name)
+    assert all(
+        row["nomenclature"]["unique_code"] != butter.unique_code
+        for row in after_dough["rows"]
+    )
+    assert any(
+        "remove_nomenclature_from_recipe" in entry.message
+        and butter.name in entry.message
+        and dough.name in entry.message
+        for entry in manager.entries
+    )
 
 
 def test_invalid_result_api_update_code_of_referenced_entities_blocked(client):

@@ -1,0 +1,715 @@
+=== 1. Рецепты до удаления ===
+[
+    {
+        "unique_code": "b1cdb6dcfdd24585a1bd10eea09f68a1",
+        "name": "Песочное тесто",
+        "dish": {
+            "unique_code": "725808ef1eaa47bc91274dc03e2f6beb",
+            "name": "Песочное тесто",
+            "full_name": "Песочное тесто (полуфабрикат кулинарный)",
+            "group": {
+                "unique_code": "d7de100c65ae4ff9a0c10e5e26b61cfc",
+                "name": "Полуфабрикаты"
+            },
+            "range": {
+                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                "name": "грамм",
+                "base": null,
+                "conversion_factor": 1.0
+            }
+        },
+        "comments": "Приготовление пластичного песочного теста",
+        "rows": [
+            {
+                "unique_code": "3cb5edcc35a54b75831a916fc341a679",
+                "nomenclature": {
+                    "unique_code": "8e32c0056f2547eab8a7d33e49838ac2",
+                    "name": "Мука пшеничная",
+                    "full_name": "Мука пшеничная высший сорт",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 250.0,
+                "brutto": 250.0,
+                "net_weight": 250.0,
+                "netto": 250.0,
+                "name": "Мука пшеничная"
+            },
+            {
+                "unique_code": "7c5c5dcaf21949c5a5c91aed9e7f0176",
+                "nomenclature": {
+                    "unique_code": "005d274e40d2428dba26e13f3cc133e8",
+                    "name": "Сливочное масло",
+                    "full_name": "Сливочное масло 82.5%",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 150.0,
+                "brutto": 150.0,
+                "net_weight": 150.0,
+                "netto": 150.0,
+                "name": "Сливочное масло"
+            },
+            {
+                "unique_code": "e28680c58854483eb7a2139add5120de",
+                "nomenclature": {
+                    "unique_code": "88caed8c776646ed90cecea034434f37",
+                    "name": "Сахар",
+                    "full_name": "Сахар белый кристаллический",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 100.0,
+                "brutto": 100.0,
+                "net_weight": 100.0,
+                "netto": 100.0,
+                "name": "Сахар"
+            },
+            {
+                "unique_code": "d6ae9c65648d4bb3ba6fef1507b040d6",
+                "nomenclature": {
+                    "unique_code": "b0233434c0f84a6884785d50186bb123",
+                    "name": "Яйцо куриное",
+                    "full_name": "Яйцо куриное категории С0",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                        "name": "штука",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                    "name": "штука",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 60.0,
+                "brutto": 60.0,
+                "net_weight": 50.0,
+                "netto": 50.0,
+                "name": "Яйцо куриное"
+            }
+        ],
+        "gross_weight": 560.0,
+        "net_weight": 550.0
+    },
+    {
+        "unique_code": "9368c016ea884b45ace0b9e364366ae4",
+        "name": "Песочное печенье в упаковке",
+        "dish": {
+            "unique_code": "18cdbf90209e459f9cae9cd70ba95909",
+            "name": "Песочное печенье",
+            "full_name": "Песочное печенье в крафтовой упаковке",
+            "group": {
+                "unique_code": "1a28b66282384687b1f5b9a14cbdf89b",
+                "name": "Готовые блюда"
+            },
+            "range": {
+                "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                "name": "штука",
+                "base": null,
+                "conversion_factor": 1.0
+            }
+        },
+        "comments": "Выпекание печенья из полуфабриката теста и упаковка в крафтовую коробку",
+        "rows": [
+            {
+                "unique_code": "4312d29f443844a9ad96a236e6533428",
+                "nomenclature": {
+                    "unique_code": "725808ef1eaa47bc91274dc03e2f6beb",
+                    "name": "Песочное тесто",
+                    "full_name": "Песочное тесто (полуфабрикат кулинарный)",
+                    "group": {
+                        "unique_code": "d7de100c65ae4ff9a0c10e5e26b61cfc",
+                        "name": "Полуфабрикаты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": {
+                    "unique_code": "b1cdb6dcfdd24585a1bd10eea09f68a1",
+                    "name": "Песочное тесто",
+                    "dish": {
+                        "unique_code": "725808ef1eaa47bc91274dc03e2f6beb",
+                        "name": "Песочное тесто",
+                        "full_name": "Песочное тесто (полуфабрикат кулинарный)",
+                        "group": {
+                            "unique_code": "d7de100c65ae4ff9a0c10e5e26b61cfc",
+                            "name": "Полуфабрикаты"
+                        },
+                        "range": {
+                            "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                            "name": "грамм",
+                            "base": null,
+                            "conversion_factor": 1.0
+                        }
+                    },
+                    "comments": "Приготовление пластичного песочного теста",
+                    "rows": [
+                        {
+                            "unique_code": "3cb5edcc35a54b75831a916fc341a679",
+                            "nomenclature": {
+                                "unique_code": "8e32c0056f2547eab8a7d33e49838ac2",
+                                "name": "Мука пшеничная",
+                                "full_name": "Мука пшеничная высший сорт",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                    "name": "грамм",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                "name": "грамм",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 250.0,
+                            "brutto": 250.0,
+                            "net_weight": 250.0,
+                            "netto": 250.0,
+                            "name": "Мука пшеничная"
+                        },
+                        {
+                            "unique_code": "7c5c5dcaf21949c5a5c91aed9e7f0176",
+                            "nomenclature": {
+                                "unique_code": "005d274e40d2428dba26e13f3cc133e8",
+                                "name": "Сливочное масло",
+                                "full_name": "Сливочное масло 82.5%",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                    "name": "грамм",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                "name": "грамм",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 150.0,
+                            "brutto": 150.0,
+                            "net_weight": 150.0,
+                            "netto": 150.0,
+                            "name": "Сливочное масло"
+                        },
+                        {
+                            "unique_code": "e28680c58854483eb7a2139add5120de",
+                            "nomenclature": {
+                                "unique_code": "88caed8c776646ed90cecea034434f37",
+                                "name": "Сахар",
+                                "full_name": "Сахар белый кристаллический",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                    "name": "грамм",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                "name": "грамм",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 100.0,
+                            "brutto": 100.0,
+                            "net_weight": 100.0,
+                            "netto": 100.0,
+                            "name": "Сахар"
+                        },
+                        {
+                            "unique_code": "d6ae9c65648d4bb3ba6fef1507b040d6",
+                            "nomenclature": {
+                                "unique_code": "b0233434c0f84a6884785d50186bb123",
+                                "name": "Яйцо куриное",
+                                "full_name": "Яйцо куриное категории С0",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                                    "name": "штука",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                                "name": "штука",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 60.0,
+                            "brutto": 60.0,
+                            "net_weight": 50.0,
+                            "netto": 50.0,
+                            "name": "Яйцо куриное"
+                        }
+                    ],
+                    "gross_weight": 560.0,
+                    "net_weight": 550.0
+                },
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 560.0,
+                "brutto": 560.0,
+                "net_weight": 550.0,
+                "netto": 550.0,
+                "name": "Песочное тесто"
+            },
+            {
+                "unique_code": "e065a47693a74c2fb70a968243bf97d0",
+                "nomenclature": {
+                    "unique_code": "cec4ad29413041baae8a9c9b5fba3f1d",
+                    "name": "Коробка крафтовая",
+                    "full_name": "Коробка крафтовая для кондитерских изделий",
+                    "group": {
+                        "unique_code": "d00614ee5bea464b913a441ae9b8774c",
+                        "name": "Тара и упаковка"
+                    },
+                    "range": {
+                        "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                        "name": "штука",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                    "name": "штука",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 40.0,
+                "brutto": 40.0,
+                "net_weight": 40.0,
+                "netto": 40.0,
+                "name": "Коробка крафтовая"
+            }
+        ],
+        "gross_weight": 600.0,
+        "net_weight": 590.0
+    }
+]
+
+=== 2. Удаление номенклатуры Сливочное масло (005d274e40d2428dba26e13f3cc133e8) ===
+{
+    "status": "deleted",
+    "unique_code": "005d274e40d2428dba26e13f3cc133e8"
+}
+
+=== 3. Рецепты после удаления ===
+[
+    {
+        "unique_code": "b1cdb6dcfdd24585a1bd10eea09f68a1",
+        "name": "Песочное тесто",
+        "dish": {
+            "unique_code": "725808ef1eaa47bc91274dc03e2f6beb",
+            "name": "Песочное тесто",
+            "full_name": "Песочное тесто (полуфабрикат кулинарный)",
+            "group": {
+                "unique_code": "d7de100c65ae4ff9a0c10e5e26b61cfc",
+                "name": "Полуфабрикаты"
+            },
+            "range": {
+                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                "name": "грамм",
+                "base": null,
+                "conversion_factor": 1.0
+            }
+        },
+        "comments": "Приготовление пластичного песочного теста",
+        "rows": [
+            {
+                "unique_code": "3cb5edcc35a54b75831a916fc341a679",
+                "nomenclature": {
+                    "unique_code": "8e32c0056f2547eab8a7d33e49838ac2",
+                    "name": "Мука пшеничная",
+                    "full_name": "Мука пшеничная высший сорт",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 250.0,
+                "brutto": 250.0,
+                "net_weight": 250.0,
+                "netto": 250.0,
+                "name": "Мука пшеничная"
+            },
+            {
+                "unique_code": "e28680c58854483eb7a2139add5120de",
+                "nomenclature": {
+                    "unique_code": "88caed8c776646ed90cecea034434f37",
+                    "name": "Сахар",
+                    "full_name": "Сахар белый кристаллический",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 100.0,
+                "brutto": 100.0,
+                "net_weight": 100.0,
+                "netto": 100.0,
+                "name": "Сахар"
+            },
+            {
+                "unique_code": "d6ae9c65648d4bb3ba6fef1507b040d6",
+                "nomenclature": {
+                    "unique_code": "b0233434c0f84a6884785d50186bb123",
+                    "name": "Яйцо куриное",
+                    "full_name": "Яйцо куриное категории С0",
+                    "group": {
+                        "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                        "name": "Ингредиенты"
+                    },
+                    "range": {
+                        "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                        "name": "штука",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                    "name": "штука",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 60.0,
+                "brutto": 60.0,
+                "net_weight": 50.0,
+                "netto": 50.0,
+                "name": "Яйцо куриное"
+            }
+        ],
+        "gross_weight": 410.0,
+        "net_weight": 400.0
+    },
+    {
+        "unique_code": "9368c016ea884b45ace0b9e364366ae4",
+        "name": "Песочное печенье в упаковке",
+        "dish": {
+            "unique_code": "18cdbf90209e459f9cae9cd70ba95909",
+            "name": "Песочное печенье",
+            "full_name": "Песочное печенье в крафтовой упаковке",
+            "group": {
+                "unique_code": "1a28b66282384687b1f5b9a14cbdf89b",
+                "name": "Готовые блюда"
+            },
+            "range": {
+                "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                "name": "штука",
+                "base": null,
+                "conversion_factor": 1.0
+            }
+        },
+        "comments": "Выпекание печенья из полуфабриката теста и упаковка в крафтовую коробку",
+        "rows": [
+            {
+                "unique_code": "4312d29f443844a9ad96a236e6533428",
+                "nomenclature": {
+                    "unique_code": "725808ef1eaa47bc91274dc03e2f6beb",
+                    "name": "Песочное тесто",
+                    "full_name": "Песочное тесто (полуфабрикат кулинарный)",
+                    "group": {
+                        "unique_code": "d7de100c65ae4ff9a0c10e5e26b61cfc",
+                        "name": "Полуфабрикаты"
+                    },
+                    "range": {
+                        "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                        "name": "грамм",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": {
+                    "unique_code": "b1cdb6dcfdd24585a1bd10eea09f68a1",
+                    "name": "Песочное тесто",
+                    "dish": {
+                        "unique_code": "725808ef1eaa47bc91274dc03e2f6beb",
+                        "name": "Песочное тесто",
+                        "full_name": "Песочное тесто (полуфабрикат кулинарный)",
+                        "group": {
+                            "unique_code": "d7de100c65ae4ff9a0c10e5e26b61cfc",
+                            "name": "Полуфабрикаты"
+                        },
+                        "range": {
+                            "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                            "name": "грамм",
+                            "base": null,
+                            "conversion_factor": 1.0
+                        }
+                    },
+                    "comments": "Приготовление пластичного песочного теста",
+                    "rows": [
+                        {
+                            "unique_code": "3cb5edcc35a54b75831a916fc341a679",
+                            "nomenclature": {
+                                "unique_code": "8e32c0056f2547eab8a7d33e49838ac2",
+                                "name": "Мука пшеничная",
+                                "full_name": "Мука пшеничная высший сорт",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                    "name": "грамм",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                "name": "грамм",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 250.0,
+                            "brutto": 250.0,
+                            "net_weight": 250.0,
+                            "netto": 250.0,
+                            "name": "Мука пшеничная"
+                        },
+                        {
+                            "unique_code": "e28680c58854483eb7a2139add5120de",
+                            "nomenclature": {
+                                "unique_code": "88caed8c776646ed90cecea034434f37",
+                                "name": "Сахар",
+                                "full_name": "Сахар белый кристаллический",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                    "name": "грамм",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                                "name": "грамм",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 100.0,
+                            "brutto": 100.0,
+                            "net_weight": 100.0,
+                            "netto": 100.0,
+                            "name": "Сахар"
+                        },
+                        {
+                            "unique_code": "d6ae9c65648d4bb3ba6fef1507b040d6",
+                            "nomenclature": {
+                                "unique_code": "b0233434c0f84a6884785d50186bb123",
+                                "name": "Яйцо куриное",
+                                "full_name": "Яйцо куриное категории С0",
+                                "group": {
+                                    "unique_code": "a04ffce371a74bf184fce77b696a4eb1",
+                                    "name": "Ингредиенты"
+                                },
+                                "range": {
+                                    "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                                    "name": "штука",
+                                    "base": null,
+                                    "conversion_factor": 1.0
+                                }
+                            },
+                            "sub_recipe": null,
+                            "recipe": null,
+                            "range": {
+                                "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                                "name": "штука",
+                                "base": null,
+                                "conversion_factor": 1.0
+                            },
+                            "gross_weight": 60.0,
+                            "brutto": 60.0,
+                            "net_weight": 50.0,
+                            "netto": 50.0,
+                            "name": "Яйцо куриное"
+                        }
+                    ],
+                    "gross_weight": 410.0,
+                    "net_weight": 400.0
+                },
+                "range": {
+                    "unique_code": "74ef94d9514c457fabd28f8800da8e81",
+                    "name": "грамм",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 410.0,
+                "brutto": 410.0,
+                "net_weight": 400.0,
+                "netto": 400.0,
+                "name": "Песочное тесто"
+            },
+            {
+                "unique_code": "e065a47693a74c2fb70a968243bf97d0",
+                "nomenclature": {
+                    "unique_code": "cec4ad29413041baae8a9c9b5fba3f1d",
+                    "name": "Коробка крафтовая",
+                    "full_name": "Коробка крафтовая для кондитерских изделий",
+                    "group": {
+                        "unique_code": "d00614ee5bea464b913a441ae9b8774c",
+                        "name": "Тара и упаковка"
+                    },
+                    "range": {
+                        "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                        "name": "штука",
+                        "base": null,
+                        "conversion_factor": 1.0
+                    }
+                },
+                "sub_recipe": null,
+                "recipe": null,
+                "range": {
+                    "unique_code": "794b5d9ea68a44b3b807881552520ae0",
+                    "name": "штука",
+                    "base": null,
+                    "conversion_factor": 1.0
+                },
+                "gross_weight": 40.0,
+                "brutto": 40.0,
+                "net_weight": 40.0,
+                "netto": 40.0,
+                "name": "Коробка крафтовая"
+            }
+        ],
+        "gross_weight": 450.0,
+        "net_weight": 440.0
+    }
+]
+
+=== 4. Записи журнала об удалении и очистке ===
+INFO | subsystem: CRUD; operation: delete_entity; entity_type: nomenclature; unique_code: 005d274e40d2428dba26e13f3cc133e8; name: Сливочное масло | 2026-12-05 18:10:46.643539 | CRUD | 159941cb3b25461a85416c1910641a0a
+INFO | subsystem: CRUD; operation: remove_nomenclature_from_recipe; message: Удалена номенклатура: Сливочное масло (005d274e40d2428dba26e13f3cc133e8); entity_type: receipt; unique_code: b1cdb6dcfdd24585a1bd10eea09f68a1; name: Песочное тесто; count: 1 | 2026-12-05 18:10:46.643678 | CRUD | 4c6fa7f172b44144a2d79844bbe851f3
