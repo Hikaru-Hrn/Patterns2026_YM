@@ -16,6 +16,7 @@ from Src.Logics.filter_prototype import filter_prototype
 from Src.Logics.log_manager import log_manager
 from Src.Logics.observer import observer
 from Src.Logics.report_factory import report_factory
+from Src.Logics.recipe_cleanup_observer import recipe_cleanup_observer
 from Src.Models.log_report_model import log_report_model
 from Src.Logics.settings_manager import settings_manager
 from Src.Logics.storage_manager import storage_manager
@@ -38,8 +39,9 @@ app = FastAPI(
 )
 
 
-# Инициализация логирования
+# Инициализация логирования и очистки рецептов
 log_manager()
+recipe_cleanup_observer()
 
 
 @app.middleware("http")
@@ -317,7 +319,7 @@ def update_entity(entity_type: str, unique_code: str, payload: dict[str, Any] = 
     status_code=status.HTTP_200_OK,
 )
 def delete_entity(entity_type: str, unique_code: str):
-    """Удаляет доменную сущность. Запрещает удаление, если сущность связана с другой."""
+    """Удаляет сущность; при удалении номенклатуры очищает составы рецептов."""
     _ensure_storage_loaded()
     service = entity_service()
     try:
