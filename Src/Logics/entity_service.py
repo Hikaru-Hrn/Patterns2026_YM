@@ -8,6 +8,7 @@ from Src.Logics.deserialize_factory import deserialize_factory
 from Src.Logics.entity_reference_helper import entity_reference_helper
 from Src.Logics.observer import observer
 from Src.Logics.storage_manager import storage_manager
+from Src.Models.nomenclature_model import nomenclature_model
 
 
 class entity_service:
@@ -270,13 +271,22 @@ class entity_service:
         return target
 
     def delete_entity(self, entity_type: str, code: str) -> bool:
-        """Удаляет доменную сущность по коду или имени, если она не связана с другими сущностями."""
-        items, _ = self._resolve_collection(entity_type)
+        """Удаляет сущность; при удалении номенклатуры очищает составы рецептов."""
+        items, model_cls = self._resolve_collection(entity_type)
         target = self.find_entity(entity_type, code)
         if target is None:
             return False
 
-        if self._is_referenced(target):
+        is_nomenclature = model_cls is nomenclature_model
+        if is_nomenclature:
+            storage = storage_manager()
+            is_referenced = any(
+                transaction.nomenclature == target for transaction in storage.transactions
+            ) or any(recipe.dish == target for recipe in storage.recipes)
+        else:
+            is_referenced = self._is_referenced(target)
+
+        if is_referenced:
             observer.create(
                 event_type.error(),
                 crud_event_dto.create(
